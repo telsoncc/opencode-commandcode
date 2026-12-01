@@ -3536,20 +3536,22 @@
     ]
   },
   {
-    "id": "stepfun/Step-5-Preview",
-    "name": "Step 5 Preview",
+    "id": "stepfun/Step-5",
+    "name": "Step 5",
     "tier": "open-source",
     "reasoning": true,
     "reasoningEfforts": [
       "low",
       "medium",
-      "high"
+      "high",
+      "xhigh",
+      "max"
     ],
     "tool_call": true,
     "cost": {
       "input": 1,
       "output": 2.7,
-      "cache_read": 0.05
+      "cache_read": 0.1
     },
     "limit": {
       "context": 1000000,
@@ -3559,16 +3561,14 @@
     "modalities": {
       "input": [
         "text",
-        "image",
-        "video"
+        "image"
       ],
       "output": [
         "text"
       ]
     },
     "supportedEndpoints": [
-      "/chat/completions",
-      "/responses"
+      "/chat/completions"
     ]
   },
   {
