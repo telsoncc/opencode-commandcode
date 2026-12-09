@@ -243,17 +243,26 @@ function getVarNameBefore(source: string, anchorIdx: number): string | null {
   return null;
 }
 
-/** Prefer provider enums that include gateway/openai keys over UI-only enums. */
-export function extractBestProviderEnum(
+/**
+ * Every `{ANTHROPIC:"anthropic",…}` provider enum found before `beforeIndex`,
+ * in source order (so the nearest one to the catalog comes last).
+ *
+ * Bundles carry several enum-shaped objects: one per module chunk, each with a
+ * different minified name (`Qs`, `Hi`, `iU`, `qP`). The catalog only evaluates
+ * against the one defined in its own chunk, and which one that is changes with
+ * every `command-code` release, so callers bind all of them instead of guessing.
+ */
+export function extractProviderEnums(
   source: string,
-): { name: string; value: Record<string, string> } | null {
+  beforeIndex = source.length,
+): Array<{ name: string; value: Record<string, string> }> {
   const anchor = 'ANTHROPIC:"anthropic"';
+  const hits: Array<{ name: string; value: Record<string, string> }> = [];
   let from = 0;
-  let fallback: { name: string; value: Record<string, string> } | null = null;
 
   while (from < source.length) {
     const idx = source.indexOf(anchor, from);
-    if (idx < 0) break;
+    if (idx < 0 || idx >= beforeIndex) break;
     try {
       let parenIdx = idx - 1;
       while (parenIdx >= 0 && source[parenIdx] !== "(") parenIdx--;
@@ -277,22 +286,30 @@ export function extractBestProviderEnum(
       }
       const obj = source.slice(braceStart, end + 1);
       const value = evaluateWithContext(normalizeForEval(obj), {}) as Record<string, string>;
-      const name = getVarNameBefore(source, idx) || "Wt";
-      const rich =
-        "OPENAI" in value ||
-        "BASETEN" in value ||
-        "VERCEL_AI_GATEWAY" in value ||
-        Object.values(value).includes("openai");
-      const hit = { name, value };
-      if (rich) return hit;
-      if (!fallback) fallback = hit;
+      const name = getVarNameBefore(source, idx);
+      // Guard against a backwards `(` scan landing on an unrelated object.
+      if (name && typeof value?.ANTHROPIC === "string") hits.push({ name, value });
     } catch {
       // try next occurrence
     }
     from = idx + 1;
   }
 
-  return fallback;
+  return hits;
+}
+
+/** Prefer provider enums that include gateway/openai keys over UI-only enums. */
+export function extractBestProviderEnum(
+  source: string,
+): { name: string; value: Record<string, string> } | null {
+  const hits = extractProviderEnums(source);
+  const rich = (hit: { value: Record<string, string> }): boolean =>
+    "OPENAI" in hit.value ||
+    "BASETEN" in hit.value ||
+    "VERCEL_AI_GATEWAY" in hit.value ||
+    Object.values(hit.value).includes("openai");
+
+  return hits.find(rich) ?? hits[0] ?? null;
 }
 
 export function extractWt(source: string): Record<string, string> {
@@ -363,6 +380,37 @@ export function extractSpecConstants(source: string): {
   };
 }
 
+/**
+ * Resolve member aliases to enum values: `aU=(iU={…}).VERCEL_AI_GATEWAY` and
+ * `aU=iU.VERCEL_AI_GATEWAY`. command-code 1.96 routes gateway models through
+ * `provider:aU`, and that alias is invisible to `extractStringBindings`.
+ */
+function resolveMemberAliases(
+  source: string,
+  endIdx: number,
+  ctx: Record<string, unknown>,
+  window = 12000,
+): void {
+  const before = source.slice(Math.max(0, endIdx - window), endIdx);
+  const patterns = [
+    /(?<![A-Za-z0-9_$])([A-Za-z_$][\w$]*)\s*=\s*\(?\s*([A-Za-z_$][\w$]*)\s*=\s*\{[^{}]*\}\s*\)?\s*\.\s*([A-Za-z_$][\w$]*)/g,
+    /(?<![A-Za-z0-9_$])([A-Za-z_$][\w$]*)\s*=\s*([A-Za-z_$][\w$]*)\s*\.\s*([A-Za-z_$][\w$]*)/g,
+  ];
+
+  for (const re of patterns) {
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(before))) {
+      const [, alias, enumName, key] = m;
+      if (!alias || !enumName || !key) continue;
+      if (alias in ctx) continue;
+      const enumValue = ctx[enumName];
+      if (!enumValue || typeof enumValue !== "object") continue;
+      const resolved = (enumValue as Record<string, unknown>)[key];
+      if (typeof resolved === "string") ctx[alias] = resolved;
+    }
+  }
+}
+
 function buildEvalContext(source: string, catalogIdx: number): Record<string, unknown> {
   const ctx: Record<string, unknown> = {
     ...extractStringBindings(source, catalogIdx),
@@ -372,13 +420,20 @@ function buildEvalContext(source: string, catalogIdx: number): Record<string, un
   ctx[spec.chatComplete] = ctx[spec.chatComplete] ?? "chatComplete";
   ctx[spec.responses] = ctx[spec.responses] ?? "responses";
 
-  const providerEnum = extractBestProviderEnum(source);
-  if (providerEnum) {
+  // Bind every provider enum defined before the catalog, not just the first:
+  // the one the catalog actually references belongs to its own module chunk and
+  // its minified name changes between command-code releases. Nearest wins.
+  for (const providerEnum of extractProviderEnums(source, catalogIdx)) {
+    if (typeof ctx[providerEnum.name] === "string") continue;
     ctx[providerEnum.name] = providerEnum.value;
-    if (spec.qt && providerEnum.value.VERCEL_AI_GATEWAY) {
-      ctx[spec.qt] = providerEnum.value.VERCEL_AI_GATEWAY;
-    }
   }
+
+  const providerEnum = extractBestProviderEnum(source);
+  if (providerEnum && spec.qt && providerEnum.value.VERCEL_AI_GATEWAY) {
+    ctx[spec.qt] = providerEnum.value.VERCEL_AI_GATEWAY;
+  }
+
+  resolveMemberAliases(source, catalogIdx, ctx);
 
   return ctx;
 }

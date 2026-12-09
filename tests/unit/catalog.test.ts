@@ -280,6 +280,29 @@ describe("loadCatalogFromBundle", () => {
     expect(sonnet!.reasoningEfforts).toEqual(["low", "high"]);
   });
 
+  test("binds the provider enum from the catalog chunk and its member aliases", () => {
+    // command-code 1.96 carries several provider enums (Qs, Hi, iU), one per
+    // module chunk. The catalog lives in iU's chunk: it uses `provider:iU.ANTHROPIC`
+    // and `provider:aU`, where `aU=(iU={…}).VERCEL_AI_GATEWAY`. Binding only the
+    // first rich enum (Hi) fails with "iU is not defined".
+    const source = [
+      'var Xs=[(Qs={ANTHROPIC:"anthropic",COPILOT:"github-copilot"}).ANTHROPIC];',
+      'var Hi={ANTHROPIC:"anthropic",OPENAI:"openai",VERCEL_AI_GATEWAY:"vercel-ai-gateway",OPENROUTER:"openrouter"};',
+      'var dU="chatComplete",uU="responses";',
+      'aU=(iU={ANTHROPIC:"anthropic",OPENAI:"openai",VERCEL_AI_GATEWAY:"vercel-ai-gateway",OPENROUTER:"openrouter"}).VERCEL_AI_GATEWAY;',
+      "var pU={",
+      'SONNET_4_6:{id:"claude-sonnet-4-6",provider:iU.ANTHROPIC,spec:dU,label:"Sonnet",name:"Claude Sonnet 4.6",description:"d",reasoning:!0,reasoningEfforts:["low","high"],contextWindow:2e5},',
+      'MINIMAX_M3:{id:"minimax-m3",provider:aU,spec:uU,label:"M3",name:"MiniMax M3",description:"d",inputModalities:["text"]}',
+      "};",
+    ].join("");
+
+    const entries = loadCatalogFromBundle(source);
+    const sonnet = entries.find((e) => e.id === "claude-sonnet-4-6");
+    expect(sonnet).toBeDefined();
+    expect(sonnet!.reasoningEfforts).toEqual(["low", "high"]);
+    expect(entries.find((e) => e.id === "minimax-m3")).toBeDefined();
+  });
+
   test("surfaces the real eval error when no candidate evaluates", () => {
     // Bundle shape where the catalog references an unbindable identifier:
     // the thrown error must name it, not the generic extraction failure.

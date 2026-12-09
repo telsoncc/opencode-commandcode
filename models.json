@@ -867,6 +867,75 @@
     ]
   },
   {
+    "id": "reflection/beam-contributor:free",
+    "name": "Beam 1.0 Contributor",
+    "tier": "open-source",
+    "reasoning": true,
+    "reasoningEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "tool_call": true,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0
+    },
+    "limit": {
+      "context": 1048576,
+      "output": 131072
+    },
+    "attachment": false,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "supportedEndpoints": [
+      "/chat/completions",
+      "/responses"
+    ]
+  },
+  {
+    "id": "stealth/crux-alpha:free",
+    "name": "Crux Alpha",
+    "tier": "open-source",
+    "reasoning": true,
+    "reasoningEfforts": [
+      "off",
+      "high"
+    ],
+    "tool_call": true,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0
+    },
+    "limit": {
+      "context": 1048576,
+      "output": 65536
+    },
+    "attachment": true,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "supportedEndpoints": [
+      "/chat/completions"
+    ]
+  },
+  {
     "id": "deepseek/deepseek-v4-flash",
     "name": "DeepSeek V4 Flash (latest)",
     "tier": "open-source",
@@ -1113,8 +1182,45 @@
     ]
   },
   {
-    "id": "recursive/flint-v1.0:free",
-    "name": "Flint",
+    "id": "amazon/ergo-1.0",
+    "name": "Ergo 1.0",
+    "tier": "open-source",
+    "reasoning": true,
+    "reasoningEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "tool_call": true,
+    "cost": {
+      "input": 1,
+      "output": 3,
+      "cache_read": 0.03
+    },
+    "limit": {
+      "context": 1048576,
+      "output": 131072
+    },
+    "attachment": false,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "supportedEndpoints": [
+      "/chat/completions",
+      "/responses",
+      "/messages"
+    ]
+  },
+  {
+    "id": "recursive/flint-v1.1:free",
+    "name": "Flint 1.1",
     "tier": "open-source",
     "reasoning": true,
     "tool_call": true,
@@ -1748,6 +1854,42 @@
     ]
   },
   {
+    "id": "zai-org/GLM-5.4",
+    "name": "GLM-5.4",
+    "tier": "open-source",
+    "reasoning": true,
+    "reasoningEfforts": [
+      "low",
+      "high",
+      "max"
+    ],
+    "tool_call": true,
+    "cost": {
+      "input": 1.4,
+      "output": 4.4,
+      "cache_read": 0.26
+    },
+    "limit": {
+      "context": 1000000,
+      "output": 128000
+    },
+    "attachment": true,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "supportedEndpoints": [
+      "/chat/completions",
+      "/responses"
+    ]
+  },
+  {
     "id": "stealth/glyph-cluster:free",
     "name": "Glyph Cluster",
     "tier": "open-source",
@@ -2070,6 +2212,42 @@
     },
     "supportedEndpoints": [
       "/chat/completions"
+    ]
+  },
+  {
+    "id": "thinkingmachines/inkling-2-small",
+    "name": "Inkling 2 Small",
+    "tier": "open-source",
+    "reasoning": true,
+    "reasoningEfforts": [
+      "low",
+      "medium",
+      "high",
+      "max"
+    ],
+    "tool_call": true,
+    "cost": {
+      "input": 0.3,
+      "output": 1,
+      "cache_read": 0.03
+    },
+    "limit": {
+      "context": 1000000,
+      "output": 128000
+    },
+    "attachment": true,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "supportedEndpoints": [
+      "/chat/completions",
+      "/responses"
     ]
   },
   {
@@ -2398,7 +2576,11 @@
     "id": "xiaomi/mimo-v2.6-flash",
     "name": "MiMo V2.6 Flash",
     "tier": "open-source",
-    "reasoning": false,
+    "reasoning": true,
+    "reasoningEfforts": [
+      "off",
+      "high"
+    ],
     "tool_call": true,
     "cost": {
       "input": 0.14,
@@ -2430,7 +2612,11 @@
     "id": "xiaomi/mimo-v2.6-pro",
     "name": "MiMo V2.6 Pro",
     "tier": "open-source",
-    "reasoning": false,
+    "reasoning": true,
+    "reasoningEfforts": [
+      "off",
+      "high"
+    ],
     "tool_call": true,
     "cost": {
       "input": 0.435,
@@ -2462,7 +2648,11 @@
     "id": "xiaomi/mimo-v2.6-pro-ultraspeed",
     "name": "MiMo V2.6 Pro UltraSpeed",
     "tier": "open-source",
-    "reasoning": false,
+    "reasoning": true,
+    "reasoningEfforts": [
+      "off",
+      "high"
+    ],
     "tool_call": true,
     "cost": {
       "input": 4.35,
@@ -2612,6 +2802,42 @@
         "text",
         "image",
         "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "supportedEndpoints": [
+      "/chat/completions"
+    ]
+  },
+  {
+    "id": "minimax/minimax-m4",
+    "name": "MiniMax M4",
+    "tier": "open-source",
+    "reasoning": true,
+    "reasoningEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "tool_call": true,
+    "cost": {
+      "input": 0.8,
+      "output": 3.1,
+      "cache_read": 0.05
+    },
+    "limit": {
+      "context": 1000000,
+      "output": 65536
+    },
+    "attachment": true,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
       ],
       "output": [
         "text"
@@ -3561,7 +3787,8 @@
     "modalities": {
       "input": [
         "text",
-        "image"
+        "image",
+        "video"
       ],
       "output": [
         "text"
@@ -3569,6 +3796,42 @@
     },
     "supportedEndpoints": [
       "/chat/completions"
+    ]
+  },
+  {
+    "id": "subquadratic/subq-savant-1.4",
+    "name": "SubQ Savant 1.4",
+    "tier": "open-source",
+    "reasoning": true,
+    "reasoningEfforts": [
+      "low",
+      "high",
+      "max"
+    ],
+    "tool_call": true,
+    "cost": {
+      "input": 0.1,
+      "output": 0.5,
+      "cache_read": 0.01
+    },
+    "limit": {
+      "context": 4194304,
+      "output": 65536
+    },
+    "attachment": true,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "supportedEndpoints": [
+      "/chat/completions",
+      "/responses"
     ]
   },
   {
@@ -3698,6 +3961,36 @@
     },
     "supportedEndpoints": [
       "/chat/completions"
+    ]
+  },
+  {
+    "id": "stealth/tinsel-alpha:free",
+    "name": "Tinsel Alpha",
+    "tier": "open-source",
+    "reasoning": true,
+    "tool_call": true,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0
+    },
+    "limit": {
+      "context": 1048576,
+      "output": 65536
+    },
+    "attachment": true,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "supportedEndpoints": [
+      "/chat/completions",
+      "/responses"
     ]
   }
 ]
