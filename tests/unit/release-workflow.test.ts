@@ -161,9 +161,11 @@ describe("catalog-sync.yml", () => {
       .map((s) => `${s.run ?? ""}\n${JSON.stringify(s.env ?? {})}`)
       .join("\n");
     expect(blob).toContain("catalog-sync-ci.ts");
-    expect(read("scripts/catalog-sync-ci.ts")).toContain(
-      "gh pr merge --auto --squash --delete-branch",
+    const syncScript = read("scripts/catalog-sync-ci.ts");
+    expect(syncScript).toContain(
+      'execFileSync("gh", ["pr", "merge", "--auto", "--squash", "--delete-branch"]',
     );
+    expect(syncScript).not.toMatch(/\bexecSync\b/);
     expect(blob).not.toMatch(/\bnpm publish\b/);
     expect(blob).not.toContain("semantic-release");
     expect(blob).not.toContain("publish-if-needed");
