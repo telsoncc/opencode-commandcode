@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 import { existsSync, readFileSync } from "fs";
 import { join } from "path";
-import { execSync } from "child_process";
+import { execFileSync } from "child_process";
 import { catalogBreakTitle, renderCatalogBreakBody } from "../src/catalog-break.js";
 import { decideCatalogSync } from "../src/publish-policy.js";
 import { npmLatestVersion, npmPackageVersions } from "./npm-registry.js";
@@ -16,8 +16,8 @@ function bundledCommandCodeVersion(): string | null {
   return readFileSync(path, "utf-8").split("\n")[0]?.trim() || null;
 }
 
-function git(args: string): string {
-  return execSync(`git ${args}`, { cwd: ROOT, encoding: "utf-8" }).trim();
+function git(args: string[]): string {
+  return execFileSync("git", args, { cwd: ROOT, encoding: "utf-8" }).trim();
 }
 
 function openOrUpdateCatalogBreak(input: { commandCodeVersion: string; error: string }): void {
@@ -31,14 +31,27 @@ function openOrUpdateCatalogBreak(input: { commandCodeVersion: string; error: st
         : "(local)",
     bundledCommandCodeVersion: bundledCommandCodeVersion(),
   });
-  const existing = execSync(
-    `gh issue list --label catalog-break --state open --json number,title`,
+  const existing = execFileSync(
+    "gh",
+    ["issue", "list", "--label", "catalog-break", "--state", "open", "--json", "number,title"],
     { cwd: ROOT, encoding: "utf-8" },
   );
   const issues = JSON.parse(existing) as Array<{ number: number; title: string }>;
   if (issues.length === 0) {
-    execSync(
-      `gh issue create --title ${JSON.stringify(title)} --body ${JSON.stringify(body)} --label catalog-break --label automation`,
+    execFileSync(
+      "gh",
+      [
+        "issue",
+        "create",
+        "--title",
+        title,
+        "--body",
+        body,
+        "--label",
+        "catalog-break",
+        "--label",
+        "automation",
+      ],
       {
         cwd: ROOT,
         stdio: "inherit",
@@ -46,43 +59,65 @@ function openOrUpdateCatalogBreak(input: { commandCodeVersion: string; error: st
     );
     return;
   }
-  execSync(`gh issue comment ${issues[0].number} --body ${JSON.stringify(body)}`, {
+  execFileSync("gh", ["issue", "comment", String(issues[0].number), "--body", body], {
     cwd: ROOT,
     stdio: "inherit",
   });
 }
 
 function queuePrAutoMerge(): void {
-  execSync("gh pr merge --auto --squash --delete-branch", { cwd: ROOT, stdio: "inherit" });
+  execFileSync("gh", ["pr", "merge", "--auto", "--squash", "--delete-branch"], {
+    cwd: ROOT,
+    stdio: "inherit",
+  });
 }
 
 function openCatalogPr(commandCodeVersion: string): void {
-  const status = git(`status --porcelain -- ${CATALOG_FILES.join(" ")}`);
+  const status = git(["status", "--porcelain", "--", ...CATALOG_FILES]);
   if (!status) {
     console.log("catalog files unchanged");
     return;
   }
-  git('config user.name "github-actions[bot]"');
-  git('config user.email "41898282+github-actions[bot]@users.noreply.github.com"');
-  execSync(`git checkout -B ${CATALOG_BRANCH}`, { cwd: ROOT, stdio: "inherit" });
-  execSync(`git add ${CATALOG_FILES.join(" ")}`, { cwd: ROOT, stdio: "inherit" });
-  execSync(
-    `git commit -m ${JSON.stringify(`fix(catalog): sync command-code@${commandCodeVersion}`)}`,
-    { cwd: ROOT, stdio: "inherit" },
-  );
-  execSync(`git push -u origin ${CATALOG_BRANCH} --force`, { cwd: ROOT, stdio: "inherit" });
-  const existing = execSync(`gh pr list --head ${CATALOG_BRANCH} --base main --json number`, {
+  git(["config", "user.name", "github-actions[bot]"]);
+  git(["config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"]);
+  execFileSync("git", ["checkout", "-B", CATALOG_BRANCH], { cwd: ROOT, stdio: "inherit" });
+  execFileSync("git", ["add", ...CATALOG_FILES], { cwd: ROOT, stdio: "inherit" });
+  execFileSync("git", ["commit", "-m", `fix(catalog): sync command-code@${commandCodeVersion}`], {
     cwd: ROOT,
-    encoding: "utf-8",
+    stdio: "inherit",
   });
+  execFileSync("git", ["push", "-u", "origin", CATALOG_BRANCH, "--force"], {
+    cwd: ROOT,
+    stdio: "inherit",
+  });
+  const existing = execFileSync(
+    "gh",
+    ["pr", "list", "--head", CATALOG_BRANCH, "--base", "main", "--json", "number"],
+    {
+      cwd: ROOT,
+      encoding: "utf-8",
+    },
+  );
   const prs = JSON.parse(existing) as Array<{ number: number }>;
   if (prs.length > 0) {
     console.log(`updated catalog PR #${prs[0].number}`);
     queuePrAutoMerge();
     return;
   }
-  execSync(
-    `gh pr create --base main --head ${CATALOG_BRANCH} --title ${JSON.stringify(`fix(catalog): sync command-code@${commandCodeVersion}`)} --body ${JSON.stringify(`Automated catalog refresh from command-code@${commandCodeVersion}. Auto-merges when CI is green; semantic-release publishes the patch.`)}`,
+  execFileSync(
+    "gh",
+    [
+      "pr",
+      "create",
+      "--base",
+      "main",
+      "--head",
+      CATALOG_BRANCH,
+      "--title",
+      `fix(catalog): sync command-code@${commandCodeVersion}`,
+      "--body",
+      `Automated catalog refresh from command-code@${commandCodeVersion}. Auto-merges when CI is green; semantic-release publishes the patch.`,
+    ],
     { cwd: ROOT, stdio: "inherit" },
   );
   queuePrAutoMerge();
@@ -118,7 +153,10 @@ async function main(): Promise<void> {
   const beforeVersion = bundledCommandCodeVersion();
 
   try {
-    execSync("bun run scripts/sync-models.ts -- --remote", { cwd: ROOT, stdio: "inherit" });
+    execFileSync("bun", ["run", "scripts/sync-models.ts", "--", "--remote"], {
+      cwd: ROOT,
+      stdio: "inherit",
+    });
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     try {
