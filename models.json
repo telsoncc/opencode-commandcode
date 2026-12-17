@@ -3082,45 +3082,6 @@
     ]
   },
   {
-    "id": "meta/muse-spark-1.2-contributor",
-    "name": "Muse Spark 1.2 Contributor",
-    "tier": "open-source",
-    "reasoning": true,
-    "reasoningEfforts": [
-      "low",
-      "medium",
-      "high",
-      "xhigh"
-    ],
-    "tool_call": true,
-    "cost": {
-      "input": 0.1,
-      "output": 0.2,
-      "cache_read": 0.002
-    },
-    "limit": {
-      "context": 1048576,
-      "output": 65536
-    },
-    "attachment": true,
-    "modalities": {
-      "input": [
-        "text",
-        "image",
-        "video",
-        "pdf",
-        "audio"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "supportedEndpoints": [
-      "/chat/completions",
-      "/responses"
-    ]
-  },
-  {
     "id": "meta/muse-spark-1.3",
     "name": "Muse Spark 1.3",
     "tier": "open-source",
@@ -3137,45 +3098,6 @@
       "input": 1.25,
       "output": 4.25,
       "cache_read": 0.15
-    },
-    "limit": {
-      "context": 1048576,
-      "output": 65536
-    },
-    "attachment": true,
-    "modalities": {
-      "input": [
-        "text",
-        "image",
-        "video",
-        "pdf",
-        "audio"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "supportedEndpoints": [
-      "/chat/completions",
-      "/responses"
-    ]
-  },
-  {
-    "id": "meta/muse-spark-1.3-contributor",
-    "name": "Muse Spark 1.3 Contributor",
-    "tier": "open-source",
-    "reasoning": true,
-    "reasoningEfforts": [
-      "low",
-      "medium",
-      "high",
-      "xhigh"
-    ],
-    "tool_call": true,
-    "cost": {
-      "input": 0.1,
-      "output": 0.2,
-      "cache_read": 0.002
     },
     "limit": {
       "context": 1048576,
