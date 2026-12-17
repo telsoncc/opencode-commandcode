@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T16:43:46.321Z",
+  "generatedAt": "2026-12-17T04:44:38.867Z",
   "pluginVersion": "1.2.49",
-  "commandCodeVersion": "1.97.0",
-  "commandCodeTarball": "https://registry.npmjs.org/command-code/-/command-code-1.97.0.tgz",
-  "modelCount": 115,
-  "reasoningModelCount": 107,
+  "commandCodeVersion": "1.99.0",
+  "commandCodeTarball": "https://registry.npmjs.org/command-code/-/command-code-1.99.0.tgz",
+  "modelCount": 113,
+  "reasoningModelCount": 105,
   "extraction": {
     "modelCatalog": "ok",
     "costCatalog": "docs",
@@ -13,7 +13,7 @@
   },
   "costSources": {
     "cli": 0,
-    "officialDocs": 114,
+    "officialDocs": 112,
     "thirdParty": 0,
     "free": 1,
     "fallback": 0,
