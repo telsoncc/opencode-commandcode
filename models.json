@@ -335,6 +335,44 @@
     ]
   },
   {
+    "id": "claude-opus-5-6",
+    "name": "Claude Opus 5.6",
+    "tier": "premium",
+    "reasoning": true,
+    "reasoningEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "tool_call": true,
+    "cost": {
+      "input": 4,
+      "output": 20,
+      "cache_read": 0.2,
+      "cache_write": 5
+    },
+    "limit": {
+      "context": 1000000,
+      "output": 65536
+    },
+    "attachment": true,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "supportedEndpoints": [
+      "/messages"
+    ]
+  },
+  {
     "id": "claude-sonnet-4-6",
     "name": "Claude Sonnet 4.6",
     "tier": "premium",
@@ -413,6 +451,44 @@
   {
     "id": "claude-sonnet-5-5",
     "name": "Claude Sonnet 5.5",
+    "tier": "premium",
+    "reasoning": true,
+    "reasoningEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "tool_call": true,
+    "cost": {
+      "input": 2,
+      "output": 10,
+      "cache_read": 0.1,
+      "cache_write": 2.5
+    },
+    "limit": {
+      "context": 1000000,
+      "output": 65536
+    },
+    "attachment": true,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "supportedEndpoints": [
+      "/messages"
+    ]
+  },
+  {
+    "id": "claude-sonnet-5-6",
+    "name": "Claude Sonnet 5.6",
     "tier": "premium",
     "reasoning": true,
     "reasoningEfforts": [
@@ -893,7 +969,9 @@
     "modalities": {
       "input": [
         "text",
-        "image"
+        "image",
+        "pdf",
+        "audio"
       ],
       "output": [
         "text"
@@ -1123,9 +1201,9 @@
     ],
     "tool_call": true,
     "cost": {
-      "input": 0.15,
-      "output": 0.6,
-      "cache_read": 0.003
+      "input": 0.0675,
+      "output": 0.27,
+      "cache_read": 0.00135
     },
     "limit": {
       "context": 1000000,
@@ -1224,18 +1302,12 @@
     "name": "Ergo 1.0",
     "tier": "open-source",
     "reasoning": true,
-    "reasoningEfforts": [
-      "low",
-      "medium",
-      "high",
-      "xhigh",
-      "max"
-    ],
     "tool_call": true,
     "cost": {
       "input": 1,
       "output": 3,
-      "cache_read": 0.03
+      "cache_read": 0.03,
+      "cache_write": 1.25
     },
     "limit": {
       "context": 1048576,
@@ -1252,8 +1324,7 @@
     },
     "supportedEndpoints": [
       "/chat/completions",
-      "/responses",
-      "/messages"
+      "/responses"
     ]
   },
   {
@@ -3940,6 +4011,41 @@
     "supportedEndpoints": [
       "/chat/completions",
       "/responses"
+    ]
+  },
+  {
+    "id": "subquadratic/subq-savant-1.5",
+    "name": "SubQ Savant 1.5",
+    "tier": "open-source",
+    "reasoning": true,
+    "reasoningEfforts": [
+      "low",
+      "high",
+      "max"
+    ],
+    "tool_call": true,
+    "cost": {
+      "input": 0.1,
+      "output": 0.5,
+      "cache_read": 0.01
+    },
+    "limit": {
+      "context": 4194304,
+      "output": 65536
+    },
+    "attachment": true,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "supportedEndpoints": [
+      "/chat/completions"
     ]
   },
   {
