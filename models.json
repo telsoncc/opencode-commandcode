@@ -1630,9 +1630,9 @@
     ],
     "tool_call": true,
     "cost": {
-      "input": 2,
-      "output": 10,
-      "cache_read": 0.1
+      "input": 4,
+      "output": 20,
+      "cache_read": 0.2
     },
     "limit": {
       "context": 1000000,
@@ -1668,9 +1668,9 @@
     ],
     "tool_call": true,
     "cost": {
-      "input": 2,
-      "output": 10,
-      "cache_read": 0.1
+      "input": 4,
+      "output": 20,
+      "cache_read": 0.2
     },
     "limit": {
       "context": 1000000,
@@ -2461,37 +2461,6 @@
     ]
   },
   {
-    "id": "moonshotai/Kimi-K2.6",
-    "name": "Kimi K2.6",
-    "tier": "open-source",
-    "reasoning": false,
-    "tool_call": true,
-    "cost": {
-      "input": 0.95,
-      "output": 4,
-      "cache_read": 0.16
-    },
-    "limit": {
-      "context": 256000,
-      "output": 131072
-    },
-    "attachment": true,
-    "modalities": {
-      "input": [
-        "text",
-        "image",
-        "video"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "supportedEndpoints": [
-      "/chat/completions",
-      "/responses"
-    ]
-  },
-  {
     "id": "moonshotai/Kimi-K2.7-Code",
     "name": "Kimi K2.7 Code",
     "tier": "open-source",
@@ -2623,6 +2592,45 @@
     },
     "supportedEndpoints": [
       "/chat/completions"
+    ]
+  },
+  {
+    "id": "moonshotai/Kimi-K3.2-Flash",
+    "name": "Kimi K3.2 Flash",
+    "tier": "open-source",
+    "reasoning": true,
+    "reasoningEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "tool_call": true,
+    "cost": {
+      "input": 0.3,
+      "output": 1.2,
+      "cache_read": 0.006,
+      "cache_write": 0.3
+    },
+    "limit": {
+      "context": 1048576,
+      "output": 65536
+    },
+    "attachment": true,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "supportedEndpoints": [
+      "/chat/completions",
+      "/responses"
     ]
   },
   {
@@ -4167,6 +4175,39 @@
     "modalities": {
       "input": [
         "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "supportedEndpoints": [
+      "/chat/completions"
+    ]
+  },
+  {
+    "id": "tencent/hy4.1-flash",
+    "name": "Tencent Hy4.1 Flash",
+    "tier": "open-source",
+    "reasoning": true,
+    "reasoningEfforts": [
+      "off",
+      "high"
+    ],
+    "tool_call": true,
+    "cost": {
+      "input": 0.07,
+      "output": 0.281,
+      "cache_read": 0.003
+    },
+    "limit": {
+      "context": 1024000,
+      "output": 65536
+    },
+    "attachment": true,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
       ],
       "output": [
         "text"
